@@ -1,0 +1,1413 @@
+{
+  "scan_date": "2025-12-26T05:54:09.395552",
+  "duration_minutes": 41.88417572975159,
+  "fetch_time_seconds": 106.97784042358398,
+  "ta_time_seconds": 2237.3051466941833,
+  "equities_processed": 7488,
+  "crypto_processed": 380,
+  "total_assets": 7868,
+  "bullish_candidates": 196,
+  "bearish_candidates": 2174,
+  "signals": [
+    {
+      "symbol": "ASTI",
+      "direction": "bullish",
+      "attention_level": "URGENT",
+      "confidence": 0.95,
+      "pattern_labels": [
+        "trend_ignition",
+        "breakout_participation"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "AMPGW",
+      "direction": "bearish",
+      "attention_level": "URGENT",
+      "confidence": 0.95,
+      "pattern_labels": [
+        "trend_breakdown",
+        "volatility_shock"
+      ],
+      "regime_context": "strong_downtrend",
+      "why_now": [
+        {
+          "feature": "return_1d",
+          "value": -0.4035,
+          "context": "Extreme price collapse"
+        },
+        {
+          "feature": "rvol_20",
+          "value": 9.89,
+          "context": "Massive liquidation volume"
+        },
+        {
+          "feature": "droc_20",
+          "value": -0.3565,
+          "context": "Downtrend accelerating (-/- regime)"
+        }
+      ],
+      "entry_triggers": [],
+      "invalidation_triggers": [
+        "roc_20 > 0",
+        "droc_20 > 0 (descent slowing)"
+      ]
+    },
+    {
+      "symbol": "BAYA",
+      "direction": "bullish",
+      "attention_level": "URGENT",
+      "confidence": 0.92,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "strong_uptrend",
+      "why_now": [
+        {
+          "feature": "rvol_20",
+          "value": 10.94,
+          "context": "Exceptional volume participation"
+        },
+        {
+          "feature": "bb_width_pctile",
+          "value": 4.4,
+          "context": "Extreme volatility compression"
+        },
+        {
+          "feature": "roc_20",
+          "value": 0.0482,
+          "context": "Positive momentum established"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20>0 AND droc_20>0 AND (squeeze_release OR bb_width_pctile<20) AND above ma_50"
+      ],
+      "invalidation_triggers": [
+        "ma_dist_50<0 AND ma_slope_50<0 AND obv_slope_20<0"
+      ]
+    },
+    {
+      "symbol": "EQ",
+      "direction": "bullish",
+      "attention_level": "URGENT",
+      "confidence": 0.92,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "uptrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": 0.723,
+          "context": "Strong positive momentum"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.2969,
+          "context": "Momentum accelerating significantly"
+        },
+        {
+          "feature": "bb_width_pctile",
+          "value": 16.3,
+          "context": "Volatility compression before expansion"
+        },
+        {
+          "feature": "rvol_20",
+          "value": 2.03,
+          "context": "Exceptional volume confirmation"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20>0 AND droc_20>0 AND (squeeze_release OR bb_width_pctile<20) AND above ma_50"
+      ],
+      "invalidation_triggers": [
+        "ma_dist_50<0 AND ma_slope_50<0 AND obv_slope_20<0 (trend_breakdown)"
+      ]
+    },
+    {
+      "symbol": "IROHR",
+      "direction": "bullish",
+      "attention_level": "URGENT",
+      "confidence": 0.9,
+      "pattern_labels": [
+        "squeeze_release",
+        "breakout_participation",
+        "trend_ignition",
+        "volatility_shock"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "ADV",
+      "direction": "bullish",
+      "attention_level": "URGENT",
+      "confidence": 0.9,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "strong_downtrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.0359,
+          "context": "Negative momentum present"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0261,
+          "context": "Positive dROC indicates descent is slowing significantly"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.34,
+          "context": "Above 0.30 threshold confirming the turn"
+        },
+        {
+          "feature": "dist_52w_low",
+          "value": 0.1015,
+          "context": "Within 15% of 52-week low, identifying a potential floor"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True (new low = falling knife resumed)",
+        "droc_20 < 0",
+        "accel_z_20 < -0.30"
+      ]
+    },
+    {
+      "symbol": "FSEC",
+      "direction": "bullish",
+      "attention_level": "URGENT",
+      "confidence": 0.9,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "strong_uptrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.0016,
+          "context": "Negative momentum indicating recent pullback"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0011,
+          "context": "Positive dROC indicates descent is slowing"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.73,
+          "context": "Strong acceleration z-score above 0.30 threshold"
+        },
+        {
+          "feature": "dist_52w_low",
+          "value": 0.066,
+          "context": "Within 15% of 52-week low, meeting inflection criteria"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True (new low = falling knife resumed)",
+        "droc_20 < 0",
+        "accel_z_20 < -0.30"
+      ]
+    },
+    {
+      "symbol": "GLSI",
+      "direction": "bullish",
+      "attention_level": "URGENT",
+      "confidence": 0.9,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "GOODO",
+      "direction": "bullish",
+      "attention_level": "URGENT",
+      "confidence": 0.9,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "sideways_expansion",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": 0.0407,
+          "context": "Positive trend established"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0082,
+          "context": "Trend accelerating"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.71,
+          "context": "Strong momentum acceleration above 0.30 threshold"
+        },
+        {
+          "feature": "rvol_20",
+          "value": 2.04,
+          "context": "Exceptional volume confirmation"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20>0 AND droc_20>0 AND bb_width_pctile<20 AND close > ma_50"
+      ],
+      "invalidation_triggers": [
+        "ma_dist_50<0 AND ma_slope_50<0 AND obv_slope_20<0"
+      ]
+    },
+    {
+      "symbol": "MYNZ",
+      "direction": "bearish",
+      "attention_level": "FOCUS",
+      "confidence": 0.9,
+      "pattern_labels": [
+        "trend_breakdown"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "ALTS",
+      "direction": "bearish",
+      "attention_level": "URGENT",
+      "confidence": 0.9,
+      "pattern_labels": [
+        "trend_breakdown"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "AMC",
+      "direction": "bearish",
+      "attention_level": "URGENT",
+      "confidence": 0.9,
+      "pattern_labels": [
+        "trend_breakdown"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "AMODW",
+      "direction": "bearish",
+      "attention_level": "URGENT",
+      "confidence": 0.9,
+      "pattern_labels": [
+        "trend_breakdown"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "ANNA",
+      "direction": "bearish",
+      "attention_level": "URGENT",
+      "confidence": 0.9,
+      "pattern_labels": [
+        "trend_breakdown",
+        "breakout_participation"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "BIOA",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.88,
+      "pattern_labels": [
+        "trend_ignition",
+        "breakout_participation"
+      ],
+      "regime_context": "strong_uptrend",
+      "why_now": [
+        {
+          "feature": "breakout_up_20",
+          "value": "true",
+          "context": "Price breaking 20-day highs"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.39,
+          "context": "Momentum accelerating above threshold"
+        },
+        {
+          "feature": "bb_width_pctile",
+          "value": 12.3,
+          "context": "Low volatility regime ignition"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20>0 AND droc_20>0 AND (squeeze_release OR bb_width_pctile<20) AND above ma_50",
+        "breakout_up_20=True AND rvol_20>1.5 AND obv confirms"
+      ],
+      "invalidation_triggers": [
+        "ma_dist_50<0 AND ma_slope_50<0 AND obv_slope_20<0"
+      ]
+    },
+    {
+      "symbol": "ENOR",
+      "direction": "bullish",
+      "attention_level": "URGENT",
+      "confidence": 0.88,
+      "pattern_labels": [
+        "breakout_participation"
+      ],
+      "regime_context": "uptrend",
+      "why_now": [
+        {
+          "feature": "breakout_up_20",
+          "value": "true",
+          "context": "Price cleared 20-day high"
+        },
+        {
+          "feature": "rvol_20",
+          "value": 1.65,
+          "context": "Significant volume on breakout"
+        },
+        {
+          "feature": "obv_slope_20",
+          "value": 3335.95,
+          "context": "OBV confirms accumulation"
+        }
+      ],
+      "entry_triggers": [
+        "breakout_up_20=True AND rvol_20>1.5 AND obv confirms"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20=True (failed breakout)"
+      ]
+    },
+    {
+      "symbol": "BANFP",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.85,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "uptrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.003,
+          "context": "Slight negative momentum"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0046,
+          "context": "Positive dROC indicates momentum is bottoming"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.68,
+          "context": "Strong acceleration turn well above 0.30 threshold"
+        },
+        {
+          "feature": "dist_52w_low",
+          "value": 0.0295,
+          "context": "Very close to 52-week low"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True",
+        "droc_20 < 0",
+        "accel_z_20 < -0.30"
+      ]
+    },
+    {
+      "symbol": "GCAL",
+      "direction": "bullish",
+      "attention_level": "URGENT",
+      "confidence": 0.85,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "strong_uptrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.0006,
+          "context": "Slightly negative momentum"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0011,
+          "context": "Positive dROC indicates bottoming process"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.3,
+          "context": "Hits the 0.30 acceleration threshold exactly"
+        },
+        {
+          "feature": "dist_52w_low",
+          "value": 0.0692,
+          "context": "Near 52-week lows"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True",
+        "droc_20 < 0",
+        "accel_z_20 < -0.30"
+      ]
+    },
+    {
+      "symbol": "TAP",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.85,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "downtrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.0013,
+          "context": "Negative but near zero, indicating base forming"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.003,
+          "context": "Positive value confirms descent is slowing"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.32,
+          "context": "Above 0.30 threshold, confirming momentum turn"
+        },
+        {
+          "feature": "dist_52w_low",
+          "value": 0.0789,
+          "context": "Within 15% of 52-week low, high R/R inflection point"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True (new low = falling knife resumed)",
+        "droc_20 < 0",
+        "accel_z_20 < -0.30"
+      ]
+    },
+    {
+      "symbol": "AP",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.85,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "FEIM",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.85,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": 1.0287,
+          "context": "Strong positive momentum"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0672,
+          "context": "Momentum is accelerating"
+        },
+        {
+          "feature": "bb_width_pctile",
+          "value": 0.4,
+          "context": "Extreme volatility compression"
+        },
+        {
+          "feature": "rvol_20",
+          "value": 1.15,
+          "context": "Volume expanding toward trigger levels"
+        }
+      ],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "PRGO",
+      "direction": "bearish",
+      "attention_level": "FOCUS",
+      "confidence": 0.85,
+      "pattern_labels": [
+        "trend_breakdown"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [
+        {
+          "feature": "ma_dist_50",
+          "value": -0.1332,
+          "context": "Trading 13.3% below 50-day moving average"
+        },
+        {
+          "feature": "ma_slope_50",
+          "value": -0.0106,
+          "context": "Negative slope confirms persistent downtrend"
+        },
+        {
+          "feature": "obv_slope_20",
+          "value": -1615035.78,
+          "context": "Aggressive distribution by volume"
+        }
+      ],
+      "entry_triggers": [
+        "ma_dist_50 < 0 AND ma_slope_50 < 0 AND obv_slope_20 < 0"
+      ],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "AMPX",
+      "direction": "bearish",
+      "attention_level": "FOCUS",
+      "confidence": 0.85,
+      "pattern_labels": [
+        "trend_breakdown"
+      ],
+      "regime_context": "downtrend",
+      "why_now": [
+        {
+          "feature": "breakout_down_20",
+          "value": "true",
+          "context": "Fresh 20-day price breakdown"
+        },
+        {
+          "feature": "ma_dist_50",
+          "value": -0.2454,
+          "context": "Trading significantly below trend baseline"
+        },
+        {
+          "feature": "obv_slope_20",
+          "value": -753385.7,
+          "context": "Heavy distribution by volume"
+        }
+      ],
+      "entry_triggers": [],
+      "invalidation_triggers": [
+        "close > ma_20",
+        "roc_20 > 0"
+      ]
+    },
+    {
+      "symbol": "AMTX",
+      "direction": "bearish",
+      "attention_level": "FOCUS",
+      "confidence": 0.85,
+      "pattern_labels": [
+        "trend_breakdown"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "AMX",
+      "direction": "bearish",
+      "attention_level": "FOCUS",
+      "confidence": 0.85,
+      "pattern_labels": [
+        "trend_breakdown"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [
+        {
+          "feature": "ma_dist_50",
+          "value": -0.066,
+          "context": "Trading 6.6% below 50-day moving average"
+        },
+        {
+          "feature": "obv_slope_20",
+          "value": -593640.28,
+          "context": "Aggressive distribution by smart money"
+        },
+        {
+          "feature": "bb_width_pctile",
+          "value": 8.7,
+          "context": "Extreme volatility compression (squeeze) in a bearish regime"
+        }
+      ],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "ANY",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.85,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "strong_downtrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.2174,
+          "context": "Negative but bottoming"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0158,
+          "context": "Positive value indicates descent is slowing"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.32,
+          "context": "Above 0.30 threshold confirming inflection"
+        },
+        {
+          "feature": "dist_52w_low",
+          "value": 0.037,
+          "context": "Within 15% of 52-week low"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True (new low = falling knife resumed)",
+        "droc_20 < 0",
+        "accel_z_20 < -0.30"
+      ]
+    },
+    {
+      "symbol": "F-P-B",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.82,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "sideways",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.0047,
+          "context": "Negative but near zero"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0108,
+          "context": "Positive indicating descent has stopped"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.54,
+          "context": "Strong acceleration above 0.30 threshold"
+        },
+        {
+          "feature": "dist_52w_low",
+          "value": 0.0675,
+          "context": "Within 15% of 52-week low"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True (new low = falling knife resumed)",
+        "droc_20 < 0",
+        "accel_z_20 < -0.30"
+      ]
+    },
+    {
+      "symbol": "ALTI",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.82,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "strong_uptrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": 0.17,
+          "context": "Positive trend established"
+        },
+        {
+          "feature": "bb_width_pctile",
+          "value": 3.2,
+          "context": "Extreme compression (coiled spring)"
+        },
+        {
+          "feature": "ma_dist_50",
+          "value": 0.1217,
+          "context": "Trading well above 50-day moving average"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20>0 AND droc_20>0 AND (squeeze_release OR bb_width_pctile<20) AND above ma_50"
+      ],
+      "invalidation_triggers": [
+        "ma_dist_50<0 AND ma_slope_50<0 AND obv_slope_20<0"
+      ]
+    },
+    {
+      "symbol": "ECCW",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.82,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "strong_uptrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": 0.0333,
+          "context": "Positive trend established"
+        },
+        {
+          "feature": "bb_width_pctile",
+          "value": 14.3,
+          "context": "Tight compression ready for expansion"
+        },
+        {
+          "feature": "rvol_20",
+          "value": 1.36,
+          "context": "Healthy participation"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20>0 AND droc_20>0 AND (squeeze_release OR bb_width_pctile<20) AND above ma_50"
+      ],
+      "invalidation_triggers": [
+        "ma_dist_50<0 AND ma_slope_50<0 AND obv_slope_20<0"
+      ]
+    },
+    {
+      "symbol": "APCB",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.82,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "uptrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.0121,
+          "context": "Slightly negative, near neutral"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.001,
+          "context": "Positive dROC indicates momentum shift"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.79,
+          "context": "Strong acceleration z-score above 0.30"
+        },
+        {
+          "feature": "dist_52w_low",
+          "value": 0.0352,
+          "context": "Near 52-week low support"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True",
+        "droc_20 < 0",
+        "accel_z_20 < -0.30"
+      ]
+    },
+    {
+      "symbol": "BBBI",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.8,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "uptrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.0023,
+          "context": "Minor pull-back momentum"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0001,
+          "context": "Just turned positive"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.38,
+          "context": "Acceleration confirming the inflection"
+        },
+        {
+          "feature": "dist_52w_low",
+          "value": 0.0689,
+          "context": "Within 15% of low"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True",
+        "droc_20 < 0",
+        "accel_z_20 < -0.30"
+      ]
+    },
+    {
+      "symbol": "HQI",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.8,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "sideways_breakout",
+      "why_now": [
+        {
+          "feature": "breakout_up_20",
+          "value": "true",
+          "context": "Price breakout confirmed"
+        },
+        {
+          "feature": "bb_width_pctile",
+          "value": 4.0,
+          "context": "Extreme compression releasing"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.1331,
+          "context": "Highest velocity of trend improvement in peer group"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20>0 AND droc_20>0 AND bb_width_pctile<20 AND close > ma_50"
+      ],
+      "invalidation_triggers": [
+        "ma_dist_50<0 AND ma_slope_50<0 AND obv_slope_20<0"
+      ]
+    },
+    {
+      "symbol": "CRDT",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.75,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "DTG",
+      "direction": "bullish",
+      "attention_level": "WATCH",
+      "confidence": 0.75,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "sideways",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.0063,
+          "context": "Negative momentum"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0006,
+          "context": "Marginally positive, deceleration starting"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.32,
+          "context": "Just crossed the 0.30 threshold"
+        },
+        {
+          "feature": "dist_52w_low",
+          "value": 0.0323,
+          "context": "Deep value territory near 52-week low"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True (new low = falling knife resumed)",
+        "droc_20 < 0",
+        "accel_z_20 < -0.30"
+      ]
+    },
+    {
+      "symbol": "BAP",
+      "direction": "bullish",
+      "attention_level": "WATCH",
+      "confidence": 0.75,
+      "pattern_labels": [
+        "trend_ignition",
+        "squeeze_release"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "CALC",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.75,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "CLYM",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.75,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "COCHW",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.75,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "AMRC",
+      "direction": "bearish",
+      "attention_level": "WATCH",
+      "confidence": 0.75,
+      "pattern_labels": [
+        "trend_breakdown"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [
+        {
+          "feature": "ma_slope_50",
+          "value": -0.0052,
+          "context": "Medium-term trend slope is negative"
+        },
+        {
+          "feature": "obv_slope_20",
+          "value": -163940.2,
+          "context": "Consistent volume distribution"
+        },
+        {
+          "feature": "roc_20",
+          "value": -0.0881,
+          "context": "Negative momentum sustained"
+        }
+      ],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "APED",
+      "direction": "bearish",
+      "attention_level": "WATCH",
+      "confidence": 0.75,
+      "pattern_labels": [
+        "trend_breakdown"
+      ],
+      "regime_context": "downtrend",
+      "why_now": [
+        {
+          "feature": "ma_dist_50",
+          "value": -0.4366,
+          "context": "Trading significantly below 50-day MA"
+        },
+        {
+          "feature": "ma_slope_50",
+          "value": -0.028,
+          "context": "Negative slope indicates persistent downtrend"
+        },
+        {
+          "feature": "obv_slope_20",
+          "value": -987.7,
+          "context": "Negative OBV slope confirms distribution"
+        },
+        {
+          "feature": "rvol_20",
+          "value": 2.83,
+          "context": "High volume confirming the breakdown"
+        }
+      ],
+      "entry_triggers": [
+        "ma_dist_50 < 0 AND ma_slope_50 < 0 AND obv_slope_20 < 0"
+      ],
+      "invalidation_triggers": [
+        "close > ma_50",
+        "obv_slope_20 > 0"
+      ]
+    },
+    {
+      "symbol": "FSIG",
+      "direction": "bullish",
+      "attention_level": "FOCUS",
+      "confidence": 0.7,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "uptrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.0026,
+          "context": "Negative momentum"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0004,
+          "context": "Positive dROC"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.29,
+          "context": "Just below 0.30 threshold; needs confirmation"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True",
+        "droc_20 < 0"
+      ]
+    },
+    {
+      "symbol": "APD",
+      "direction": "bearish",
+      "attention_level": "WATCH",
+      "confidence": 0.7,
+      "pattern_labels": [
+        "trend_breakdown"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "LION",
+      "direction": "bullish",
+      "attention_level": "WATCH",
+      "confidence": 0.65,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "NEXO",
+      "direction": "bullish",
+      "attention_level": "WATCH",
+      "confidence": 0.65,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "strong_downtrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.0559,
+          "context": "Downtrending but potentially bottoming"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0287,
+          "context": "Positive = descent slowing"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.28,
+          "context": "Approaching 0.30 threshold for inflection confirmation"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20<0 AND droc_20>0 AND accel_z_20>0.30 AND dist_52w_low<0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True (new low = falling knife resumed)",
+        "droc_20 < 0"
+      ]
+    },
+    {
+      "symbol": "HEPS",
+      "direction": "bullish",
+      "attention_level": "WATCH",
+      "confidence": 0.65,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "downtrend_compression",
+      "why_now": [
+        {
+          "feature": "bb_width_pctile",
+          "value": 1.6,
+          "context": "Extreme volatility compression (coiled spring)"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0193,
+          "context": "Positive momentum change"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20>0 AND droc_20>0 AND bb_width_pctile<20 AND close > ma_50"
+      ],
+      "invalidation_triggers": [
+        "ma_dist_50<0 AND ma_slope_50<0 AND obv_slope_20<0"
+      ]
+    },
+    {
+      "symbol": "ALRM",
+      "direction": "mixed",
+      "attention_level": "WATCH",
+      "confidence": 0.6,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "downtrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.012,
+          "context": "Negative momentum"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0043,
+          "context": "Descent slowing"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.23,
+          "context": "Below 0.30 threshold; inflection not yet confirmed"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True",
+        "droc_20 < 0"
+      ]
+    },
+    {
+      "symbol": "FCAL",
+      "direction": "bullish",
+      "attention_level": "WATCH",
+      "confidence": 0.6,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "uptrend",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": -0.0009,
+          "context": "Negative momentum"
+        },
+        {
+          "feature": "droc_20",
+          "value": 0.0016,
+          "context": "Strong positive dROC"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.2,
+          "context": "Acceleration building but below 0.30 threshold"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20 < 0 AND droc_20 > 0 AND accel_z_20 > 0.30 AND dist_52w_low < 0.15"
+      ],
+      "invalidation_triggers": [
+        "breakout_down_20 = True",
+        "droc_20 < 0"
+      ]
+    },
+    {
+      "symbol": "CLBTC",
+      "direction": "bullish",
+      "attention_level": "WATCH",
+      "confidence": 0.6,
+      "pattern_labels": [
+        "momentum_inflection"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [
+        {
+          "feature": "droc_20",
+          "value": 0.0348,
+          "context": "Strong deceleration of downtrend"
+        },
+        {
+          "feature": "accel_z_20",
+          "value": 0.21,
+          "context": "Positive acceleration but below 0.30 trigger"
+        },
+        {
+          "feature": "dist_52w_low",
+          "value": 0.0657,
+          "context": "Trading near annual lows"
+        }
+      ],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "GPCR",
+      "direction": "bullish",
+      "attention_level": "WATCH",
+      "confidence": 0.5,
+      "pattern_labels": [
+        "trend_ignition"
+      ],
+      "regime_context": "uncertain",
+      "why_now": [
+        {
+          "feature": "roc_20",
+          "value": 1.0395,
+          "context": "Extreme vertical momentum"
+        },
+        {
+          "feature": "bb_width_pctile",
+          "value": 4.4,
+          "context": "Tight consolidation after massive move"
+        }
+      ],
+      "entry_triggers": [
+        "roc_20>0 AND droc_20>0 AND bb_width_pctile<20 AND close > ma_50"
+      ],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "CNMD",
+      "direction": "neutral",
+      "attention_level": "IGNORE",
+      "confidence": 0.0,
+      "pattern_labels": [],
+      "regime_context": "strong_downtrend",
+      "why_now": [
+        {
+          "feature": "accel_z_20",
+          "value": 0.2,
+          "context": "Below 0.30 threshold for momentum_inflection"
+        }
+      ],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "ESS",
+      "direction": "neutral",
+      "attention_level": "IGNORE",
+      "confidence": 0.0,
+      "pattern_labels": [],
+      "regime_context": "downtrend",
+      "why_now": [
+        {
+          "feature": "accel_z_20",
+          "value": 0.16,
+          "context": "Below 0.30 threshold for momentum_inflection"
+        }
+      ],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    },
+    {
+      "symbol": "CLPS",
+      "direction": "neutral",
+      "attention_level": "IGNORE",
+      "confidence": 0.0,
+      "pattern_labels": [],
+      "regime_context": "strong_downtrend",
+      "why_now": [
+        {
+          "feature": "accel_z_20",
+          "value": 0.02,
+          "context": "Insufficient acceleration for inflection signal"
+        }
+      ],
+      "entry_triggers": [],
+      "invalidation_triggers": []
+    }
+  ]
+}

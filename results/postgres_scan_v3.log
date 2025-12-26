@@ -1,0 +1,241 @@
+======================================================================
+STRATOS SIGNAL ENGINE - ULTRA-OPTIMIZED POSTGRES SCAN
+Started: 2025-12-26 05:12:16
+Config: Direct Postgres, 16 TA workers, 8 AI workers
+======================================================================
+[05:12:18] PHASE 1: Getting all symbols
+[05:12:35] Found 7964 equities + 500 crypto tokens
+[05:12:35] PHASE 2: Fetching all price data (batch SQL queries)
+[05:12:35] Fetching 7964 equities in 40 batches...
+[05:13:57] Fetched 7488 equities with sufficient data
+[05:13:57] Fetching 500 crypto tokens in 3 batches...
+[05:14:03] Fetched 380 crypto tokens with sufficient data
+[05:14:03] Data fetch completed in 107.0s
+[05:14:03] PHASE 3: Calculating technical features
+[05:17:17]   Calculated 1000/7868...
+[05:20:41]   Calculated 2000/7868...
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+[05:26:59]   Calculated 3000/7868...
+[05:30:20]   Calculated 4000/7868...
+[05:33:43]   Calculated 5000/7868...
+[05:37:11]   Calculated 6000/7868...
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/usr/local/lib/python3.11/dist-packages/pandas/core/arraylike.py:399: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+[05:47:42]   Calculated 7000/7868...
+[05:51:20] Calculated features: 7488 equities + 380 crypto = 7868 total
+[05:51:20] TA calculation completed in 2237.3s
+[05:51:20] PHASE 4: Adding cross-sectional ranks
+[05:51:20] PHASE 5: Filtering candidates
+[05:51:20] Bullish candidates: 196
+[05:51:20] Bearish candidates: 2174
+[05:51:20] PHASE 6: Running AI analysis in parallel
+[05:51:21] Processing 7 bullish + 4 bearish batches...
+[05:52:20]   AI batch 1/11: 5 signals
+[05:52:21]   AI batch 2/11: 6 signals
+[05:52:22]   AI batch 3/11: 5 signals
+[05:52:23]   AI batch 4/11: 5 signals
+[05:52:23]   AI batch 5/11: 3 signals
+[05:52:24]   AI batch 6/11: 5 signals
+[05:52:41]   AI batch 7/11: 4 signals
+[05:53:08]   AI batch 8/11: 2 signals
+[05:53:23]   AI batch 9/11: 9 signals
+[05:53:40]   AI batch 10/11: 5 signals
+[05:54:09]   AI batch 11/11: 3 signals
+
+======================================================================
+SCAN COMPLETE
+======================================================================
+Duration: 41.9 minutes (2513 seconds)
+  - Data fetch: 107.0s
+  - TA calculation: 2237.3s
+  - AI analysis: 168.8s
+Equities processed: 7488
+Crypto processed: 380
+Total assets: 7868
+Bullish candidates: 196
+Bearish candidates: 2174
+AI signals generated: 52
+
+======================================================================
+TOP SIGNALS
+======================================================================
+
+🟢 📈 ASTI | URGENT | 95%
+   Patterns: trend_ignition, breakout_participation
+
+🔴 📈 AMPGW | URGENT | 95%
+   Patterns: trend_breakdown, volatility_shock
+   • return_1d: -0.4035 - Extreme price collapse
+   • rvol_20: 9.89 - Massive liquidation volume
+
+🟢 📈 BAYA | URGENT | 92%
+   Patterns: trend_ignition
+   • rvol_20: 10.94 - Exceptional volume participation
+   • bb_width_pctile: 4.4 - Extreme volatility compression
+
+🟢 📈 EQ | URGENT | 92%
+   Patterns: trend_ignition
+   • roc_20: 0.723 - Strong positive momentum
+   • droc_20: 0.2969 - Momentum accelerating significantly
+
+🟢 📈 IROHR | URGENT | 90%
+   Patterns: squeeze_release, breakout_participation, trend_ignition, volatility_shock
+
+🟢 📈 ADV | URGENT | 90%
+   Patterns: momentum_inflection
+   • roc_20: -0.0359 - Negative momentum present
+   • droc_20: 0.0261 - Positive dROC indicates descent is slowing signifi
+
+🟢 📈 FSEC | URGENT | 90%
+   Patterns: momentum_inflection
+   • roc_20: -0.0016 - Negative momentum indicating recent pullback
+   • droc_20: 0.0011 - Positive dROC indicates descent is slowing
+
+🟢 📈 GLSI | URGENT | 90%
+   Patterns: trend_ignition
+
+🟢 📈 GOODO | URGENT | 90%
+   Patterns: trend_ignition
+   • roc_20: 0.0407 - Positive trend established
+   • droc_20: 0.0082 - Trend accelerating
+
+🔴 📈 MYNZ | FOCUS | 90%
+   Patterns: trend_breakdown
+
+🔴 📈 ALTS | URGENT | 90%
+   Patterns: trend_breakdown
+
+🔴 📈 AMC | URGENT | 90%
+   Patterns: trend_breakdown
+
+🔴 📈 AMODW | URGENT | 90%
+   Patterns: trend_breakdown
+
+🔴 📈 ANNA | URGENT | 90%
+   Patterns: trend_breakdown, breakout_participation
+
+🟢 📈 BIOA | FOCUS | 88%
+   Patterns: trend_ignition, breakout_participation
+   • breakout_up_20: true - Price breaking 20-day highs
+   • accel_z_20: 0.39 - Momentum accelerating above threshold
+
+🟢 📈 ENOR | URGENT | 88%
+   Patterns: breakout_participation
+   • breakout_up_20: true - Price cleared 20-day high
+   • rvol_20: 1.65 - Significant volume on breakout
+
+🟢 📈 BANFP | FOCUS | 85%
+   Patterns: momentum_inflection
+   • roc_20: -0.003 - Slight negative momentum
+   • droc_20: 0.0046 - Positive dROC indicates momentum is bottoming
+
+🟢 📈 GCAL | URGENT | 85%
+   Patterns: momentum_inflection
+   • roc_20: -0.0006 - Slightly negative momentum
+   • droc_20: 0.0011 - Positive dROC indicates bottoming process
+
+🟢 📈 TAP | FOCUS | 85%
+   Patterns: momentum_inflection
+   • roc_20: -0.0013 - Negative but near zero, indicating base forming
+   • droc_20: 0.003 - Positive value confirms descent is slowing
+
+🟢 📈 AP | FOCUS | 85%
+   Patterns: trend_ignition
+
+🟢 📈 FEIM | FOCUS | 85%
+   Patterns: trend_ignition
+   • roc_20: 1.0287 - Strong positive momentum
+   • droc_20: 0.0672 - Momentum is accelerating
+
+🔴 📈 PRGO | FOCUS | 85%
+   Patterns: trend_breakdown
+   • ma_dist_50: -0.1332 - Trading 13.3% below 50-day moving average
+   • ma_slope_50: -0.0106 - Negative slope confirms persistent downtrend
+
+🔴 📈 AMPX | FOCUS | 85%
+   Patterns: trend_breakdown
+   • breakout_down_20: true - Fresh 20-day price breakdown
+   • ma_dist_50: -0.2454 - Trading significantly below trend baseline
+
+🔴 📈 AMTX | FOCUS | 85%
+   Patterns: trend_breakdown
+
+🔴 📈 AMX | FOCUS | 85%
+   Patterns: trend_breakdown
+   • ma_dist_50: -0.066 - Trading 6.6% below 50-day moving average
+   • obv_slope_20: -593640.28 - Aggressive distribution by smart money
+
+🟢 📈 ANY | FOCUS | 85%
+   Patterns: momentum_inflection
+   • roc_20: -0.2174 - Negative but bottoming
+   • droc_20: 0.0158 - Positive value indicates descent is slowing
+
+🟢 📈 F-P-B | FOCUS | 82%
+   Patterns: momentum_inflection
+   • roc_20: -0.0047 - Negative but near zero
+   • droc_20: 0.0108 - Positive indicating descent has stopped
+
+🟢 📈 ALTI | FOCUS | 82%
+   Patterns: trend_ignition
+   • roc_20: 0.17 - Positive trend established
+   • bb_width_pctile: 3.2 - Extreme compression (coiled spring)
+
+🟢 📈 ECCW | FOCUS | 82%
+   Patterns: trend_ignition
+   • roc_20: 0.0333 - Positive trend established
+   • bb_width_pctile: 14.3 - Tight compression ready for expansion
+
+🟢 📈 APCB | FOCUS | 82%
+   Patterns: momentum_inflection
+   • roc_20: -0.0121 - Slightly negative, near neutral
+   • droc_20: 0.001 - Positive dROC indicates momentum shift
+[05:54:09] Results saved to: /home/ubuntu/stratos_signal_engine/results/postgres_scan_20251226_055409.json
+
+======================================================================
+SCAN FINISHED SUCCESSFULLY
+======================================================================

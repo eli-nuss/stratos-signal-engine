@@ -1,0 +1,56 @@
+======================================================================
+STRATOS SIGNAL ENGINE - FULL MARKET SCAN
+Started: 2025-12-26 03:53:41
+Target: ALL Equities (~8,700) + ALL Crypto (500)
+======================================================================
+[03:53:41] PHASE 1: Processing Equities
+[03:53:41] Fetching equity symbols from metadata...
+[03:53:42] Found 1000 symbols from metadata
+[03:53:42] Checking for additional symbols in price data...
+[03:53:44] Total unique symbols: 1038
+[03:53:44] Fetching price data for 1038 equities...
+[03:54:20]   Fetched 500/1038 equities...
+[03:54:52]   Fetched 1000/1038 equities...
+[03:54:54] Fetched prices for 933 equities with sufficient data
+[03:54:54] Calculating technical features...
+[03:54:54]   Processed 500/933 equities...
+[03:54:54]   Processed 933/933 equities...
+[03:54:54] Calculated features for 0 equities
+[03:54:54] PHASE 2: Processing Crypto
+[03:54:54] Fetching crypto tokens...
+[03:54:54] Found 500 crypto tokens
+[03:54:54] Fetching price data for 500 crypto tokens...
+[03:56:02]   Fetched 100/500 crypto tokens...
+[03:56:10]   Fetched 200/500 crypto tokens...
+[03:56:16]   Fetched 300/500 crypto tokens...
+[03:56:22]   Fetched 400/500 crypto tokens...
+[03:56:30]   Fetched 500/500 crypto tokens...
+[03:56:30] Fetched prices for 353 crypto tokens with sufficient data
+[03:56:30] Calculating crypto technical features...
+[03:56:30] Calculated features for 0 crypto tokens
+[03:56:30] PHASE 3: Adding cross-sectional ranks
+[03:56:30] Total features calculated: 0
+[03:56:30] PHASE 4: Filtering candidates for AI analysis
+[03:56:30] Bullish candidates: 0
+[03:56:30] Bearish candidates: 0
+[03:56:30] PHASE 5: Running AI analysis
+
+======================================================================
+SCAN COMPLETE
+======================================================================
+Duration: 2.8 minutes
+Equities processed: 0
+Crypto processed: 0
+Total assets: 0
+Bullish candidates: 0
+Bearish candidates: 0
+AI signals generated: 0
+
+======================================================================
+TOP SIGNALS
+======================================================================
+[03:56:30] Results saved to: /home/ubuntu/stratos_signal_engine/results/full_scan_20251226_035630.json
+
+======================================================================
+SCAN FINISHED SUCCESSFULLY
+======================================================================

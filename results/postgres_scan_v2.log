@@ -1,0 +1,36 @@
+======================================================================
+STRATOS SIGNAL ENGINE - ULTRA-OPTIMIZED POSTGRES SCAN
+Started: 2025-12-26 04:53:08
+Config: Direct Postgres, 16 TA workers, 8 AI workers
+======================================================================
+[04:53:13] PHASE 1: Getting all symbols
+[04:53:34] Found 7964 equities + 500 crypto tokens
+[04:53:34] PHASE 2: Fetching all price data (batch SQL queries)
+[04:53:34] Fetching 7964 equities in 40 batches...
+Traceback (most recent call last):
+  File "/home/ubuntu/stratos_signal_engine/scripts/run_postgres_scan.py", line 445, in <module>
+    run_postgres_scan()
+  File "/home/ubuntu/stratos_signal_engine/scripts/run_postgres_scan.py", line 236, in run_postgres_scan
+    batch_data = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/stratos_signal_engine/scripts/run_postgres_scan.py", line 82, in fetch_equity_batch
+    conn = get_postgres_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/stratos_signal_engine/scripts/run_postgres_scan.py", line 52, in get_postgres_connection
+    return psycopg2.connect(POSTGRES_CONN)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "db.wfogbaipiqootjrsprde.supabase.co" (54.158.94.187), port 5432 failed: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+

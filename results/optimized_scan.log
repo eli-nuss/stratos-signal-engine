@@ -1,0 +1,46 @@
+======================================================================
+STRATOS SIGNAL ENGINE - OPTIMIZED FULL MARKET SCAN
+Started: 2025-12-26 04:18:31
+Config: 20 fetch workers, 5 AI workers, 15 per AI batch
+======================================================================
+[04:18:31] PHASE 1: Fetching all price data in parallel
+[04:18:31] Fetching equity symbols...
+[04:18:33] Found 1000 symbols from metadata
+[04:18:34] Total unique symbols: 1659
+[04:18:34] Fetching crypto tokens...
+[04:18:34] Found 500 crypto tokens
+[04:18:34] Fetching 1659 equities + 500 crypto tokens...
+[04:19:19]   Fetched 500/2159...
+[04:20:03]   Fetched 1000/2159...
+[04:20:20]   Fetched 1500/2159...
+[04:21:41] Fetched 1462 equities + 358 crypto with sufficient data
+[04:21:41] PHASE 2: Calculating technical features
+[04:21:41]   Calculated 500/1820...
+[04:21:41]   Calculated 1000/1820...
+[04:21:41] Calculated features: 0 equities + 0 crypto = 0 total
+[04:21:41] PHASE 3: Adding cross-sectional ranks
+[04:21:41] PHASE 4: Filtering candidates
+[04:21:41] Bullish candidates: 0
+[04:21:41] Bearish candidates: 0
+[04:21:41] PHASE 5: Running AI analysis in parallel
+[04:21:42] Processing 0 bullish + 0 bearish batches...
+
+======================================================================
+SCAN COMPLETE
+======================================================================
+Duration: 3.2 minutes (191 seconds)
+Equities processed: 0
+Crypto processed: 0
+Total assets: 0
+Bullish candidates: 0
+Bearish candidates: 0
+AI signals generated: 0
+
+======================================================================
+TOP SIGNALS
+======================================================================
+[04:21:42] Results saved to: /home/ubuntu/stratos_signal_engine/results/full_scan_20251226_042142.json
+
+======================================================================
+SCAN FINISHED SUCCESSFULLY
+======================================================================

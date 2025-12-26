@@ -1,0 +1,379 @@
+version: stratos_signal_templates_v2_20251226
+notes:
+  - "Deterministic attention/setup templates with objective triggers"
+  - "Tune thresholds with validation harness; do not hand-edit per asset"
+  - "If volume is missing/unreliable, use volatility confirmation paths"
+  - "LLM must select from these templates only - no invented conditions"
+
+helpers:
+  derived_features:
+    no_new_low_10d: "close > rolling_low_10_prev"
+    no_new_high_10d: "close < rolling_high_10_prev"
+    bb_width_expanding: "bb_width_pctile > bb_width_pctile_prev"
+    rvol_declining_3d: "rvol_20 < rvol_20_prev_1 < rvol_20_prev_2 < rvol_20_prev_3"
+    atr_pct_up_50pct_10d: "(atr_pct / atr_pct_prev_10) - 1 > 0.50"
+    accel_turn_strict: "accel_z_20_prev < -0.30 AND accel_z_20 > 0.30"
+
+signals:
+
+  squeeze_release:
+    direction: mixed
+    weight: 20
+    purpose: "Volatility compression releasing with participation"
+    required_features:
+      - squeeze_flag
+      - squeeze_release
+      - rvol_20
+      - breakout_up_20
+      - breakout_down_20
+      - bb_width_pctile
+      - trend_regime
+    setup_condition:
+      - "squeeze_release = True"
+      - "rvol_20 > 1.2 OR breakout_up_20 = True OR breakout_down_20 = True"
+    regime_filter: "trend_regime != 'strong_downtrend' OR breakout_down_20 = True"
+    direction_logic:
+      bullish: "breakout_up_20 = True OR return_1d > 0"
+      bearish: "breakout_down_20 = True OR return_1d < 0"
+    entry_triggers:
+      long:
+        - "breakout_up_20 = True AND rvol_20 > 1.2"
+        - "squeeze_release = True AND return_1d > 0.02"
+      short:
+        - "breakout_down_20 = True AND rvol_20 > 1.2"
+        - "squeeze_release = True AND return_1d < -0.02"
+    invalidation_triggers:
+      long:
+        - "close < donchian_high_20_prev (false breakout)"
+        - "accel_z_20 < -0.30"
+      short:
+        - "close > donchian_low_20_prev"
+        - "accel_z_20 > 0.30"
+    end_triggers:
+      - "active_days >= 5"
+      - "bb_width_pctile < bb_width_pctile_prev AND rvol_20 < 1.0"
+    cooldown_days: 5
+    store_ref_fields:
+      - trigger_close
+      - trigger_bb_width_pctile
+    why_now_features:
+      - squeeze_release
+      - bb_width_pctile
+      - rvol_20
+      - breakout_up_20
+      - breakout_down_20
+
+  breakout_participation:
+    direction: bullish_or_bearish
+    weight: 25
+    purpose: "Range breakout with volume + anti-headfake"
+    required_features:
+      - breakout_up_20
+      - breakout_down_20
+      - rvol_20
+      - obv_slope_20
+      - trend_regime
+      - bb_width_pctile
+    setup_condition_bullish:
+      - "breakout_up_20 = True"
+      - "rvol_20 > 1.5"
+      - "obv_slope_20 > 0"
+      - "trend_regime != 'strong_downtrend'"
+    setup_condition_bearish:
+      - "breakout_down_20 = True"
+      - "rvol_20 > 1.5"
+      - "obv_slope_20 < 0"
+      - "trend_regime != 'strong_uptrend'"
+    entry_triggers:
+      long:
+        - "breakout_up_20 = True AND rvol_20 > 1.5 AND obv_slope_20 > 0"
+      short:
+        - "breakout_down_20 = True AND rvol_20 > 1.5 AND obv_slope_20 < 0"
+    invalidation_triggers:
+      long:
+        - "close < donchian_high_20_prev"
+        - "obv_slope_20 < 0"
+      short:
+        - "close > donchian_low_20_prev"
+        - "obv_slope_20 > 0"
+    end_triggers:
+      - "active_days >= 10"
+      - "rvol_20 < 1.0 AND bb_width_pctile < 20"
+    cooldown_days: 10
+    store_ref_fields:
+      - trigger_close
+      - trigger_donchian_high_20
+      - trigger_donchian_low_20
+    why_now_features:
+      - breakout_up_20
+      - breakout_down_20
+      - rvol_20
+      - obv_slope_20
+      - bb_width_pctile
+      - trend_regime
+
+  momentum_inflection:
+    direction: bullish
+    weight: 30
+    purpose: "ROC negative but improving (dROC positive) + acceleration turn (Druckenmiller setup)"
+    required_features:
+      - roc_20
+      - droc_20
+      - accel_z_20
+      - accel_turn_up
+      - dist_52w_low
+      - breakout_down_20
+    setup_condition:
+      - "roc_20 < 0"
+      - "droc_20 > 0"
+      - "accel_z_20 > 0.30 OR accel_turn_up = True"
+      - "dist_52w_low < 0.15"
+      - "breakout_down_20 = False"
+    entry_triggers:
+      long:
+        - "close > ma_20 AND accel_z_20 > 0.30"
+        - "roc_5 > 0 AND droc_20 > 0"
+        - "return_1d > 0.02 AND rvol_20 > 1.2"
+    invalidation_triggers:
+      - "breakout_down_20 = True (new low = falling knife resumed)"
+      - "droc_20 < 0"
+      - "accel_z_20 < -0.30"
+    end_triggers:
+      - "active_days >= 10"
+      - "roc_20 > 0 AND close > ma_50"
+    cooldown_days: 10
+    store_ref_fields:
+      - trigger_close
+      - trigger_dist_52w_low
+      - trigger_roc_20
+      - trigger_droc_20
+      - trigger_accel_z_20
+    why_now_features:
+      - roc_20
+      - droc_20
+      - accel_z_20
+      - dist_52w_low
+      - accel_turn_up
+
+  trend_ignition:
+    direction: bullish
+    weight: 25
+    purpose: "Positive momentum accelerating out of compression; trend beginning"
+    required_features:
+      - roc_20
+      - droc_20
+      - squeeze_release
+      - bb_width_pctile
+      - close
+      - ma_dist_50
+      - ma_slope_50
+    setup_condition:
+      - "roc_20 > 0"
+      - "droc_20 > 0"
+      - "squeeze_release = True OR bb_width_pctile < 20"
+      - "ma_dist_50 > 0"
+      - "ma_slope_50 > 0"
+    entry_triggers:
+      long:
+        - "roc_20 > 0 AND droc_20 > 0 AND ma_dist_50 > 0"
+        - "breakout_up_20 = True AND ma_slope_50 > 0"
+    invalidation_triggers:
+      - "ma_dist_50 < 0"
+      - "droc_20 < 0"
+      - "ma_slope_50 < 0"
+    end_triggers:
+      - "active_days >= 15"
+      - "exhaustion setup triggered"
+    cooldown_days: 10
+    store_ref_fields:
+      - trigger_close
+      - trigger_ma_dist_50
+      - trigger_bb_width_pctile
+    why_now_features:
+      - roc_20
+      - droc_20
+      - squeeze_release
+      - bb_width_pctile
+      - ma_slope_50
+
+  rs_breakout:
+    direction: bullish
+    weight: 15
+    purpose: "Rotation signal: relative strength improving vs benchmark"
+    required_features:
+      - rs_roc_20
+      - rs_acceleration
+      - roc_20
+      - cs_rank_roc_20
+    setup_condition:
+      - "rs_roc_20 > 0.05"
+      - "rs_acceleration > 0"
+      - "roc_20 > 0"
+      - "cs_rank_roc_20 >= 80"
+    entry_triggers:
+      long:
+        - "rs_roc_20 > 0.05 AND rs_acceleration > 0 AND roc_20 > 0"
+    invalidation_triggers:
+      - "rs_roc_20 < 0"
+      - "rs_acceleration < 0"
+    end_triggers:
+      - "active_days >= 20"
+      - "rs_roc_20 < 0.02 for 5 consecutive days"
+    cooldown_days: 20
+    store_ref_fields:
+      - trigger_rs_vs_benchmark
+      - trigger_rs_roc_20
+      - trigger_rs_acceleration
+    why_now_features:
+      - rs_roc_20
+      - rs_acceleration
+      - cs_rank_roc_20
+      - roc_20
+
+  volatility_shock:
+    direction: bullish_or_bearish
+    weight: 15
+    purpose: "Extreme move with high participation (something changed)"
+    required_features:
+      - return_1d
+      - volume_z_60
+      - rvol_20
+    setup_condition:
+      - "abs(return_1d) > 0.05"
+      - "volume_z_60 > 2"
+    direction_logic:
+      bullish: "return_1d > 0"
+      bearish: "return_1d < 0"
+    entry_triggers:
+      bullish:
+        - "return_1d > 0.05 AND volume_z_60 > 2 AND rvol_20 > 1.5"
+      bearish:
+        - "return_1d < -0.05 AND volume_z_60 > 2 AND rvol_20 > 1.5"
+    invalidation_triggers:
+      bullish:
+        - "return_1d_next < -0.02"
+      bearish:
+        - "return_1d_next > 0.02"
+    end_triggers:
+      - "active_days >= 3"
+    cooldown_days: 5
+    store_ref_fields:
+      - trigger_close
+      - trigger_return_1d
+      - trigger_volume_z_60
+    why_now_features:
+      - return_1d
+      - volume_z_60
+      - rvol_20
+
+  exhaustion:
+    direction: bearish
+    weight: -20
+    purpose: "Momentum extreme but decelerating (exit attention)"
+    required_features:
+      - roc_20
+      - roc_z_20
+      - droc_20
+      - rvol_20
+    setup_condition:
+      - "roc_z_20 > 2.0"
+      - "droc_20 < 0"
+      - "rvol_20 < rvol_20_prev"
+    exit_triggers:
+      - "roc_z_20 > 2.0 AND droc_20 < 0"
+      - "ma_dist_20 < 0"
+    invalidation_triggers:
+      - "droc_20 > 0 AND roc_20 continues rising"
+    end_triggers:
+      - "active_days >= 5"
+    cooldown_days: 7
+    store_ref_fields:
+      - trigger_roc_20
+      - trigger_roc_z_20
+      - trigger_droc_20
+    why_now_features:
+      - roc_20
+      - roc_z_20
+      - droc_20
+      - rvol_20
+
+  trend_breakdown:
+    direction: bearish
+    weight: -25
+    purpose: "Structural trend damage (exit/reduce attention)"
+    required_features:
+      - ma_dist_50
+      - ma_slope_50
+      - obv_slope_20
+    setup_condition:
+      - "ma_dist_50 < 0"
+      - "ma_slope_50 < 0"
+      - "obv_slope_20 < 0"
+    entry_triggers:
+      short:
+        - "ma_dist_50 < 0 AND ma_slope_50 < 0 AND breakout_down_20 = True"
+    exit_triggers:
+      - "ma_dist_50 < 0 AND ma_slope_50 < 0"
+    invalidation_triggers:
+      - "ma_dist_50 > 0 AND ma_slope_50 > 0"
+    end_triggers:
+      - "active_days >= 20"
+    cooldown_days: 14
+    store_ref_fields:
+      - trigger_close
+      - trigger_ma_dist_50
+    why_now_features:
+      - ma_dist_50
+      - ma_slope_50
+      - obv_slope_20
+
+  rs_deterioration:
+    direction: bearish
+    weight: -15
+    purpose: "Rotation out; opportunity cost rising"
+    required_features:
+      - rs_roc_20
+      - rs_acceleration
+      - cs_rank_roc_20
+    setup_condition:
+      - "rs_roc_20 < -0.05"
+      - "rs_acceleration < 0"
+      - "cs_rank_roc_20 <= 20"
+    exit_triggers:
+      - "rs_roc_20 < -0.05 AND rs_acceleration < 0"
+    invalidation_triggers:
+      - "rs_roc_20 > 0"
+    end_triggers:
+      - "active_days >= 10"
+    cooldown_days: 10
+    store_ref_fields:
+      - trigger_rs_roc_20
+      - trigger_rs_acceleration
+    why_now_features:
+      - rs_roc_20
+      - rs_acceleration
+      - cs_rank_roc_20
+
+  volatility_regime_shift:
+    direction: bearish
+    weight: -10
+    purpose: "Risk-off regime shift; tighten risk"
+    required_features:
+      - atr_pct
+      - trend_regime
+    setup_condition:
+      - "atr_pct_up_50pct_10d = True"
+      - "trend_regime in ['sideways', 'downtrend', 'strong_downtrend']"
+    exit_triggers:
+      - "atr_pct spike > 50% in 10 days AND trend_regime bearish"
+    invalidation_triggers:
+      - "atr_pct stabilizes AND trend_regime = 'uptrend'"
+    end_triggers:
+      - "active_days >= 10"
+    cooldown_days: 10
+    store_ref_fields:
+      - trigger_atr_pct
+      - trigger_trend_regime
+    why_now_features:
+      - atr_pct
+      - trend_regime
